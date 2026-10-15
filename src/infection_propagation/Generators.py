@@ -74,17 +74,19 @@ class ErdosRenyiGraph(GraphModel):
             directed=self.directed,
         )
 
-    def erdos_renyi(n, p, force_connection=True, max_attempts=10**3, **kwargs):
-        G = erdos_renyi_helper(n, p, **kwargs)
+    # @staticmethod
+    def erdos_renyi(self, n, p, force_connection=True, max_attempts=10**3, **kwargs):
+        G = self.erdos_renyi_helper(n, p, **kwargs)
         if not force_connection:
             return G
         for _ in range(max_attempts):
             if G.is_connected() and n == len(G.vertices()):
                 return G
-            G = erdos_renyi_helper(n, p, **kwargs)
+            G = self.erdos_renyi_helper(n, p, **kwargs)
         raise Graph.ERMaxAttempts("ER Graph not created, max attempts reached")
 
-    def erdos_renyi_helper(n, p, edge_dst=None, directed=False):
+    # @staticmethod
+    def erdos_renyi_helper(self, n, p, edge_dst=None, directed=False):
         verticies = list(range(n))
         edge = None
         if directed == False:
