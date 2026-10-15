@@ -1,6 +1,8 @@
 from infection_propagation import Graph
 from collections import defaultdict
 import random
+import numpy as np
+from itertools import combinations, product
 
 
 class GraphModel(object):
@@ -108,8 +110,8 @@ class RandomTreeGraph(GraphModel):
     def __init__(self, n, branch, edge_dst=None, directed=False, **kwargs):
         self.n = n
         self.branch_factor = branch
-        self.edge_dst = None
-        self.directed = False
+        self.edge_dst = edge_dst
+        self.directed = directed
         self.graph = self.__construct()
         return
 
@@ -118,6 +120,7 @@ class RandomTreeGraph(GraphModel):
             self.n, self.branch_factor, edge_dst=self.edge_dst, directed=self.directed
         )
 
+    @staticmethod
     def random_tree_generator(n, branch, edge_dst=None, directed=False):
         nodes = list(range(n))
         leaves = list([nodes.pop()])
