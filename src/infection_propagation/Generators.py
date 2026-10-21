@@ -105,6 +105,10 @@ class ErdosRenyiGraph(GraphModel):
                         "distribution": "E",
                         "parameters": {"lambda": 1.0},
                     }
+                    # edge_set[edge_paring] = {
+                    #     "distribution": "N",
+                    #     "parameters": {"mu": 2.0, "sigma2": 10 ** (-32)},
+                    # }
         return Graph.Graph(edge_set, directed=directed)
 
 
@@ -218,7 +222,9 @@ class CircleIIDExpGraph(GraphModel):
                 edge_set[edge_paring] = edge_dst[edge_paring]
             else:
                 edge_set[edge_paring] = {
+                    # "distribution": "N",
+                    # "parameters": {"mu": 2.0, "sigma2": 1.0},
                     "distribution": "E",
-                    "parameters": {"lambda": 1.0},
+                    "parameters": {"lambda": 10.0 ** (-32)},
                 }
         return Graph.Graph(edge_set, directed=directed)
