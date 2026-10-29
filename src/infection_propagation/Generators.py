@@ -225,6 +225,8 @@ class CircleIIDExpGraph(GraphModel):
                     # "distribution": "N",
                     # "parameters": {"mu": 2.0, "sigma2": 1.0},
                     "distribution": "E",
-                    "parameters": {"lambda": 10.0 ** (-32)},
+                    "parameters": {"lambda": 1.0},
+                    # "distribution": "C",
+                    # "parameters": {"sigma2": 1.0},
                 }
         return Graph.Graph(edge_set, directed=directed)
