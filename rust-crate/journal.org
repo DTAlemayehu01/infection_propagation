@@ -1,0 +1,4 @@
+#+title: Rust Rewrite Notes
+
+* https://crates.io/crates/rustworkx-core
+Multi-Src Dijsktra: https://www.rustworkx.org/dev/apiref/rustworkx.dijkstra_search.html

@@ -1,0 +1,10 @@
+[project]
+name = "infection_propagation"
+version = "0.1.0"
+description = "Infection Propagation on Networks with Random Edges and Edge Weights"
+authors = [
+    {name = "DTAlemayehu01",email = "daniel.alemayehu@colorado.edu"}
+]
+license = "GPL-3.0-or-later"
+
+[dependencies]
