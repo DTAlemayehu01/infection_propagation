@@ -6,7 +6,7 @@ authors = [
     {name = "DTAlemayehu01",email = "daniel.alemayehu@colorado.edu"}
 ]
 license = "GPL-3.0-or-later"
-requires-python = ">=3.00"
+requires-python = ">=3.11"
 dependencies = [
     "numpy (>=2.4.3,<3.0.0)",
     "pandas (>=3.0.1,<4.0.0)",
